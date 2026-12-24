@@ -4,9 +4,10 @@ export function asset(path: string): string {
   return `${basePath}${path}`;
 }
 
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? `https://globaltechinfo.github.io${basePath}`
-).replace(/\/$/, "");
+// Use the env var if explicitly provided (e.g. by the host), otherwise default to
+// the GitHub Pages domain. Do NOT fall back to a dynamic NEXT_PUBLIC_SITE_URL set
+// by the CI platform, because that URL may not match the final deploy domain.
+export const siteUrl = `https://globaltechinfo.github.io${basePath}`.replace(/\/$/, "");
 
 export const siteName = "Holy Quran";
 
