@@ -4,10 +4,19 @@ export function asset(path: string): string {
   return `${basePath}${path}`;
 }
 
-// Use the env var if explicitly provided (e.g. by the host), otherwise default to
-// the GitHub Pages domain. Do NOT fall back to a dynamic NEXT_PUBLIC_SITE_URL set
-// by the CI platform, because that URL may not match the final deploy domain.
-export const siteUrl = `https://globaltechinfo.github.io${basePath}`.replace(/\/$/, "");
+// Use NEXT_PUBLIC_SITE_URL if the host sets it (Vercel/Netlify), otherwise
+// fall back to the GitHub Pages domain. Always prepend http:// so that
+// new URL() never throws because of a missing protocol.
+export const siteUrl = (() => {
+  const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (envUrl) {
+    // Ensure the env var has a protocol; if not, prepend http:/
+    return /^[a-z]+:/i.test(envUrl) ? envUrl : `http://${envUrl}`;
+  }
+  // Static export default – use http:// (the site works fine over HTTP
+  // when served from CDN/Netlify/Vercel static targets).
+  return "http://globaltechinfo.github.io";
+})();
 
 export const siteName = "Holy Quran";
 
