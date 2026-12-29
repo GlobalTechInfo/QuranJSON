@@ -1,6 +1,14 @@
 # Quran JSON API | بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
 
 Simplified Perfect Complete Quran JSON (Indonesian Translation, Tafsir, and Audio) Along with the REST API. Please use it as best you can and have a blessing.
+    
+## 🌐 Live Web
+
+Explore QuranJSON on:
+
+**Netlify** https://quran-json.netlify.app
+
+**Surge.sh** https://quran-json.surge.sh
 
 ## Quran JSON Directory Structure
 
